@@ -1,0 +1,109 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* Цветовая гамма Ху Тао: темный шоколад, бордовый и искры огня */
+    background: radial-gradient(circle, #2c191d 0%, #140d10 100%);
+    font-family: 'Courier New', Courier, monospace; /* Немного винтажного вайба */
+    overflow: hidden;
+    color: #fff;
+}
+
+.card {
+    background: rgba(44, 25, 29, 0.75);
+    padding: 50px 40px;
+    border-radius: 30px;
+    border: 2px solid #de2f42; /* Огненно-красная рамка */
+    box-shadow: 0 0 30px rgba(222, 47, 66, 0.4);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    backdrop-filter: blur(15px);
+    z-index: 10;
+}
+
+.ghost-element {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    animation: float 3s ease-in-out infinite;
+}
+
+h1 {
+    color: #f7a361; /* Теплый янтарный цвет */
+    font-size: 1.6rem;
+    line-height: 1.5;
+    margin-bottom: 40px;
+    text-shadow: 0 0 10px rgba(247, 163, 97, 0.3);
+}
+
+/* Кнопки с неоновым свечением */
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    position: relative;
+    min-height: 60px;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#yesBtn {
+    background: linear-gradient(45deg, #de2f42, #f7a361);
+    color: white;
+    box-shadow: 0 5px 20px rgba(222, 47, 66, 0.5);
+}
+
+#yesBtn:hover {
+    transform: scale(1.15);
+    box-shadow: 0 5px 30px rgba(247, 163, 97, 0.8);
+}
+
+#noBtn {
+    background-color: #3d2b2e;
+    color: #a1888c;
+    border: 1px solid #543d41;
+}
+
+/* Парящие огненные бабочки */
+.butterfly {
+    position: absolute;
+    font-size: 1.5rem;
+    pointer-events: none;
+    animation: fly 6s linear infinite;
+    opacity: 0.8;
+}
+
+/* Анимации */
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(5deg); }
+}
+
+@keyframes fly {
+    0% {
+        transform: translateY(105vh) translateX(0) scale(0.5);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    90% { opacity: 0.8; }
+    100% {
+        transform: translateY(-10vh) translateX(100px) scale(1.2);
+        opacity: 0;
+    }
+}
